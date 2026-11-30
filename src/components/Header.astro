@@ -8,11 +8,24 @@ const nav = [
 ];
 ---
 
+<div class="topbar">
+  <div class="container topbar__row">
+    <span class="topbar__text">Телесно-ориентированная психотерапия · Москва и онлайн</span>
+    <div class="topbar__links">
+      <a href="tel:+79207310101">+7 920 731-01-01</a>
+      <a href="https://t.me/MariaNazarova777">Telegram</a>
+    </div>
+  </div>
+</div>
+
 <header class="header">
   <div class="container header__row">
     <a class="brand" href="/">
-      <span class="brand__name">Мария Назарова</span>
-      <span class="brand__role">психолог · Москва и онлайн</span>
+      <span class="brand__mark" aria-hidden="true">М</span>
+      <span class="brand__text">
+        <span class="brand__name">Мария Назарова</span>
+        <span class="brand__role">психолог · психосоматолог</span>
+      </span>
     </a>
 
     <nav class="nav" aria-label="Основная навигация">
@@ -26,39 +39,96 @@ const nav = [
 </header>
 
 <style>
+  .topbar {
+    background: var(--c-ink);
+    color: #e7e1d3;
+  }
+
+  .topbar__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: 7px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .topbar__text {
+    opacity: 0.78;
+  }
+
+  .topbar__links {
+    display: flex;
+    gap: var(--s-4);
+  }
+
+  .topbar__links a {
+    color: #f2ece0;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .topbar__links a:hover {
+    border-bottom-color: var(--c-sand);
+  }
+
   .header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--c-lime) 88%, transparent);
+    z-index: 20;
+    background: color-mix(in srgb, var(--c-white) 94%, transparent);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--c-line);
+    box-shadow: 0 16px 40px -34px rgba(31, 45, 46, 0.65);
   }
 
   .header__row {
     display: flex;
     align-items: center;
     gap: var(--s-5);
-    min-height: 76px;
+    min-height: 74px;
     flex-wrap: wrap;
     padding-block: 10px;
   }
 
   .brand {
-    display: grid;
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
     text-decoration: none;
     margin-right: auto;
   }
 
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--c-plum);
+    color: #f6efe6;
+    font-family: var(--f-serif);
+    font-size: 1.25rem;
+    line-height: 1;
+    flex: none;
+  }
+
+  .brand__text {
+    display: grid;
+    gap: 1px;
+  }
+
   .brand__name {
     font-family: var(--f-serif);
-    font-size: 1.2rem;
-    line-height: 1.2;
+    font-size: 1.12rem;
+    line-height: 1.15;
   }
 
   .brand__role {
-    font-size: var(--fs-label);
-    letter-spacing: 0.12em;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--c-muted);
   }
@@ -69,6 +139,9 @@ const nav = [
     flex-wrap: wrap;
     order: 3;
     width: 100%;
+    border-top: 1px solid var(--c-line);
+    padding-top: 10px;
+    margin-top: 2px;
   }
 
   .nav__link {
@@ -91,7 +164,7 @@ const nav = [
     font-size: 0.9rem;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 960px) {
     .header__row {
       flex-wrap: nowrap;
     }
@@ -100,11 +173,24 @@ const nav = [
       order: 0;
       width: auto;
       justify-content: center;
-      margin-right: var(--s-6);
+      margin: 0 var(--s-6) 0 0;
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
     }
 
     .header__cta {
       order: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .topbar__links {
+      display: none;
+    }
+
+    .topbar__text {
+      font-size: 0.66rem;
     }
   }
 
