@@ -29,6 +29,9 @@ mkdir -p /opt/maria-site
 cp "/home/dsh/Сайт Мария/deploy/docker-compose.yml" /opt/maria-site/docker-compose.yml
 cp "/home/dsh/Сайт Мария/deploy/nginx.conf" /opt/maria-site/nginx.conf
 
+# nginx в контейнере работает от uid 101 — конфиг должен быть читаемым
+chmod 644 /opt/maria-site/nginx.conf /opt/maria-site/docker-compose.yml
+
 # 3. Первая выкладка статики
 rsync -a --delete --chmod=D755,F644 "/home/dsh/Сайт Мария/dist/" /var/www/maria/
 
