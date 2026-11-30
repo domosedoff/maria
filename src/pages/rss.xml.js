@@ -7,7 +7,7 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Тексты — Мария Назарова',
+    title: 'Блог — Мария Назарова',
     description: 'Статьи о теле, психосоматике, отношениях и смысле.',
     site: context.site ?? 'https://maria.complexmedia.ru',
     items: posts.map((post) => ({

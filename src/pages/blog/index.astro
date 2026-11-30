@@ -11,7 +11,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 ---
 
 <Base
-  title="Тексты — блог Марии Назаровой"
+  title="Блог — Мария Назарова"
   description="Статьи о теле, психосоматике, отношениях и смысле. Телесно-ориентированный подход без мистики и обещаний."
 >
   <Header />
@@ -19,11 +19,11 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   <main>
     <section class="section blog-head">
       <div class="container">
-        <p class="eyebrow">Тексты</p>
+        <p class="eyebrow">Блог</p>
         <h1>Блог</h1>
         <p class="lead blog-head__lead">
           Пишу о том, как тело и психика связаны на самом деле, — без обещаний и без
-          «магии». Тексты не заменяют терапию, но иногда помогают сделать первый шаг.
+          «магии». Статьи не заменяют терапию, но иногда помогают сделать первый шаг.
         </p>
 
         <nav class="chips" aria-label="Рубрики">
