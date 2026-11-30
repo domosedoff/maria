@@ -1,0 +1,104 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="serif footer__name">Мария Назарова</p>
+      <p class="footer__text">
+        Телесно-ориентированный психолог. Очно в Москве, онлайн и выезд по России.
+      </p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Навигация в подвале">
+      <a href="#about">Обо мне</a>
+      <a href="#approach">Подход</a>
+      <a href="#formats">Услуги и цены</a>
+      <a href="#contact">Записаться</a>
+    </nav>
+
+    <div class="footer__contact">
+      <a href="https://t.me/MariaNazarova777">Telegram</a>
+      <a href="tel:+79207310101">+7 920 731-01-01</a>
+      <a href="/privacy">Политика конфиденциальности</a>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p class="footer__disclaimer">
+      Сайт носит информационный характер и не заменяет консультацию врача. При остром
+      состоянии обратитесь за медицинской помощью.
+    </p>
+    <p class="footer__copy">© {year} Мария Назарова</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--c-line);
+    background: var(--c-lime-deep);
+    padding-block: clamp(40px, 6vw, 72px) var(--s-6);
+    margin-top: clamp(40px, 6vw, 80px);
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: 1fr;
+  }
+
+  .footer__name {
+    font-size: 1.35rem;
+    margin-bottom: var(--s-2);
+  }
+
+  .footer__text {
+    color: var(--c-muted);
+    font-size: 0.95rem;
+    max-width: 34ch;
+  }
+
+  .footer__nav,
+  .footer__contact {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    font-size: 0.95rem;
+  }
+
+  .footer__nav a,
+  .footer__contact a {
+    text-decoration: none;
+    color: var(--c-ink-soft);
+  }
+
+  .footer__nav a:hover,
+  .footer__contact a:hover {
+    color: var(--c-plum);
+    text-decoration: underline;
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--c-line);
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+  }
+
+  .footer__disclaimer {
+    max-width: 62ch;
+  }
+
+  @media (min-width: 760px) {
+    .footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+const nav = [
+  { href: '#about', label: 'Обо мне' },
+  { href: '#approach', label: 'Подход' },
+  { href: '#formats', label: 'Услуги' },
+  { href: '#faq', label: 'Вопросы' },
+  { href: '#contact', label: 'Контакты' },
+];
+---
+
+<header class="header">
+  <div class="container header__row">
+    <a class="brand" href="/">
+      <span class="brand__name">Мария Назарова</span>
+      <span class="brand__role">психолог · Москва и онлайн</span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      {nav.map((item) => (
+        <a class="nav__link" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <a class="btn btn--primary header__cta" href="#contact">Записаться</a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--c-lime) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .header__row {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    min-height: 76px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .brand {
+    display: grid;
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .brand__name {
+    font-family: var(--f-serif);
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  .brand__role {
+    font-size: var(--fs-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .nav {
+    display: flex;
+    gap: var(--s-5);
+    flex-wrap: wrap;
+    order: 3;
+    width: 100%;
+  }
+
+  .nav__link {
+    font-size: 0.9rem;
+    color: var(--c-ink-soft);
+    text-decoration: none;
+    padding-block: 4px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .nav__link:hover {
+    color: var(--c-plum);
+    border-bottom-color: var(--c-plum);
+  }
+
+  .header__cta {
+    order: 2;
+    padding: 11px 22px;
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 900px) {
+    .header__row {
+      flex-wrap: nowrap;
+    }
+
+    .nav {
+      order: 0;
+      width: auto;
+      justify-content: center;
+      margin-right: var(--s-6);
+    }
+
+    .header__cta {
+      order: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .brand__role {
+      display: none;
+    }
+  }
+</style>

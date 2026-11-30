@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/literata';
+import '@fontsource-variable/onest';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const url = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://maria.complexmedia.ru').toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Мария Назарова',
+  jobTitle: 'Психолог, телесно-ориентированный психотерапевт',
+  description,
+  url,
+  sameAs: ['https://t.me/boss_psychosomatics_psychology'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Москва',
+    addressCountry: 'RU',
+  },
+  areaServed: 'Россия',
+  knowsAbout: ['телесно-ориентированная психотерапия', 'психосоматика', 'тревога', 'отношения'],
+};
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f4f1e9" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

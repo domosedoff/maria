@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Страница не найдена — Мария Назарова" description="Такой страницы нет.">
+  <Header />
+  <main class="section">
+    <div class="container notfound">
+      <p class="eyebrow">404</p>
+      <h1>Такой страницы нет</h1>
+      <p class="lead">Возможно, адрес изменился. Вернитесь на главную — там всё на месте.</p>
+      <a class="btn btn--primary" href="/">На главную</a>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .notfound {
+    max-width: 52ch;
+    padding-block: clamp(40px, 8vw, 96px);
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+  }
+
+  .notfound h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+</style>

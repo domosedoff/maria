@@ -1,0 +1,853 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Мария Назарова — психолог, телесно-ориентированный подход · Москва и онлайн"
+  description="Работа с тревогой, выгоранием, отношениями и психосоматикой. Телесно-ориентированный подход: очно в Москве, онлайн и выезд по России."
+>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Телесно-ориентированный подход · Москва и онлайн</p>
+          <h1 class="hero__title">Тело помнит то, о чём молчит голова</h1>
+          <p class="lead hero__lead">
+            Работаю с тревогой, выгоранием, отношениями и психосоматикой — через разговор
+            и внимание к телу. Без обещаний чуда: постепенно и в вашем темпе.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">Записаться на встречу</a>
+            <a class="btn btn--ghost" href="#approach">Как я работаю</a>
+          </div>
+          <ul class="hero__meta">
+            <li>Очно в Москве</li>
+            <li>Онлайн</li>
+            <li>Выезд по России</li>
+          </ul>
+        </div>
+
+        <div class="portrait is-placeholder" role="img" aria-label="Портрет Марии — изображение будет добавлено">
+          <span class="portrait__mark">М</span>
+          <span class="portrait__note placeholder-note">Фото — заглушка</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- С чем приходят -->
+    <section class="section" id="states">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Запросы</p>
+          <h2>С чем приходят</h2>
+          <p class="lead section__lead">
+            Чаще всего — с тем, что уже мешает жить, но ещё не имеет названия.
+          </p>
+        </div>
+
+        <div class="grid states">
+          <article class="card">
+            <h3>Тревога, которая живёт в теле</h3>
+            <p>Сжатые плечи, ком в горле, поверхностное дыхание, бессонница. Разбираем, что стоит за напряжением.</p>
+          </article>
+          <article class="card">
+            <h3>Отношения и повторяющиеся сценарии</h3>
+            <p>Одни и те же роли, обиды, молчание. Смотрим, откуда взят сценарий и где в нём можно что-то менять.</p>
+          </article>
+          <article class="card">
+            <h3>Выгорание и потеря смысла</h3>
+            <p>Сил нет, а остановиться страшно. Ищем, куда утекает энергия и что её возвращает.</p>
+          </article>
+          <article class="card">
+            <h3>Психосоматика</h3>
+            <p>Симптомы, которым не находят объяснения врачи. Тело как сигнал, а не как поломка.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подход -->
+    <section class="section section--tinted" id="approach">
+      <div class="container approach">
+        <div class="approach__intro">
+          <p class="eyebrow">Метод</p>
+          <h2>Три принципа, на которых строится работа</h2>
+          <p class="lead">
+            Это не про «правильно дышать» и не про «отпустить и принять». Это про
+            внимательное исследование того, как вы устроены.
+          </p>
+        </div>
+
+        <ol class="approach__list">
+          <li class="approach__item">
+            <span class="approach__num">01</span>
+            <div>
+              <h3>Тело говорит раньше слов</h3>
+              <p>Дыхание, поза, зажимы — это информация, а не помеха разговору. Начинаем с того, что заметно.</p>
+            </div>
+          </li>
+          <li class="approach__item">
+            <span class="approach__num">02</span>
+            <div>
+              <h3>Симптом — не враг, а сигнал</h3>
+              <p>Не убираем симптом силой, а понимаем, что он охраняет и от чего бережёт.</p>
+            </div>
+          </li>
+          <li class="approach__item">
+            <span class="approach__num">03</span>
+            <div>
+              <h3>Работа в контакте, а не по протоколу</h3>
+              <p>Темп задаёте вы. Я помогаю удерживать фокус, замечать и называть происходящее.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="container">
+        <p class="approach__disclaimer">
+          Метод не заменяет медицинскую помощь и не работает с острыми состояниями —
+          в таких случаях я направляю к врачу.
+        </p>
+      </div>
+    </section>
+
+    <!-- Форматы и цены -->
+    <section class="section" id="formats">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Форматы</p>
+          <h2>Услуги и стоимость</h2>
+          <p class="lead section__lead">Чтобы не было сюрпризов — цены указаны сразу.</p>
+        </div>
+
+        <div class="grid formats">
+          <article class="card format">
+            <p class="format__label">Онлайн</p>
+            <h3>Индивидуальная встреча</h3>
+            <p class="format__meta">60 минут</p>
+            <p class="format__price">5 000 ₽</p>
+            <p class="format__desc">Разговор и телесные практики в видеоформате. Нужны тихое место и камера.</p>
+            <a class="format__link" href="#contact">Записаться <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card format format--featured">
+            <p class="format__label">Москва</p>
+            <h3>Очная встреча</h3>
+            <p class="format__meta">90 минут</p>
+            <p class="format__price">7 000 ₽</p>
+            <p class="format__desc">Работа с телом в кабинете: дыхание, опора, движение, контакт с собой.</p>
+            <a class="format__link" href="#contact">Записаться <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card format">
+            <p class="format__label">Курс</p>
+            <h3>Пакет из четырёх встреч</h3>
+            <p class="format__meta">4 × 60 минут</p>
+            <p class="format__price">18 000 ₽</p>
+            <p class="format__desc">Для тех, кто готов идти регулярно. Экономия 2 000 ₽ к разовым встречам.</p>
+            <a class="format__link" href="#contact">Записаться <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <p class="formats__note muted">
+          Стоимость — ориентир, который уточняем на первой встрече.
+          <span class="placeholder-note">Цены-заглушки, заменить</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Как проходит -->
+    <section class="section section--tinted" id="process">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Процесс</p>
+          <h2>Как проходит работа</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">1</span>
+            <h3>Заявка</h3>
+            <p>Пишете в Telegram или оставляете форму. Отвечаю в течение дня.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">2</span>
+            <h3>Знакомство, 20 минут</h3>
+            <p>Бесплатный разговор: с чем пришли и подходим ли мы друг другу.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">3</span>
+            <h3>Регулярные встречи</h3>
+            <p>Раз в неделю или раз в две — 60 или 90 минут.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">4</span>
+            <h3>Что меняется</h3>
+            <p>Постепенно: сон, дыхание, способ реагировать. Без обещаний сроков.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Обо мне + сертификаты -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__photo is-placeholder" role="img" aria-label="Фотография Марии — будет добавлена">
+          <span class="placeholder-note">Фото — заглушка</span>
+        </div>
+
+        <div class="about__text">
+          <p class="eyebrow">Обо мне</p>
+          <h2>Меня зовут Мария</h2>
+          <p class="lead">
+            Я телесно-ориентированный психолог и психосоматолог. Работаю с тем, как тело
+            хранит опыт — и как через тело можно к этому опыту подобраться бережно.
+          </p>
+          <p>
+            Принимаю очно в Москве, онлайн и с выездом по России. В работе соединяю
+            разговор, дыхательные и телесные практики: без мистики и без обещаний
+            «избавить от всего за один сеанс».
+          </p>
+
+          <div class="certs">
+            <p class="eyebrow certs__title">Образование и сертификаты</p>
+            <ul class="certs__list">
+              <li class="cert is-placeholder">
+                <span class="cert__name">Диплом психолога</span>
+                <span class="placeholder-note">добавить скан</span>
+              </li>
+              <li class="cert is-placeholder">
+                <span class="cert__name">Телесно-ориентированная психотерапия</span>
+                <span class="placeholder-note">добавить скан</span>
+              </li>
+              <li class="cert is-placeholder">
+                <span class="cert__name">Психосоматика и работа с телом</span>
+                <span class="placeholder-note">добавить скан</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section section--tinted" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Отзывы</p>
+          <h2>Что говорят клиенты</h2>
+          <p class="lead section__lead">
+            Публикую с разрешения и без деталей, по которым можно узнать человека.
+          </p>
+        </div>
+
+        <div class="grid reviews">
+          <blockquote class="card review is-placeholder">
+            <p>«Впервые заметила, где именно в теле живёт моя тревога. Стало проще дышать».</p>
+            <footer class="review__author">Анна, 34 года</footer>
+          </blockquote>
+          <blockquote class="card review is-placeholder">
+            <p>«Мы разобрали сценарий, который повторялся в отношениях лет десять. Я увидела его впервые».</p>
+            <footer class="review__author">Ольга, 41 год</footer>
+          </blockquote>
+          <blockquote class="card review is-placeholder">
+            <p>«Работа шла медленно, но без давления. Через два месяца я перестала просыпаться в четыре утра».</p>
+            <footer class="review__author">Дмитрий, 38 лет</footer>
+          </blockquote>
+        </div>
+        <p class="placeholder-note reviews__note">Отзывы-заглушки, заменить на реальные</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq">
+        <div class="faq__intro">
+          <p class="eyebrow">Вопросы</p>
+          <h2>О чём спрашивают чаще всего</h2>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary>С чего начать?</summary>
+            <p>С бесплатного знакомства на 20 минут: рассказываете, с чем пришли, я объясняю, как могу помочь. Дальше решаете вы.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Чем это отличается от обычной психотерапии?</summary>
+            <p>К разговору добавляется работа с телом: дыхание, тонус, опора, движение. Часто то, что не получается сформулировать словами, становится видно через тело.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Нужно ли верить в «энергии»?</summary>
+            <p>Нет. Я работаю с физиологией и психикой: дыхание, мышечный тонус, внимание, реакции. Всё, что происходит на встрече, можно объяснить без мистики.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Онлайн действительно работает?</summary>
+            <p>Да, при тихом месте и камере. Телесные практики адаптируются под формат — часть можно делать сидя или лёжа.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Вы гарантируете результат?</summary>
+            <p>Нет. Терапия — совместная работа, и результат зависит от обоих. Я гарантирую внимание, регулярность и честность в оценке того, что происходит.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section section--contact" id="contact">
+      <div class="container contact">
+        <div class="contact__text">
+          <p class="eyebrow">Запись</p>
+          <h2>Напишите — договоримся о знакомстве</h2>
+          <p class="lead">
+            Достаточно имени и удобного способа связи. Всё, что вы расскажете, остаётся
+            между нами.
+          </p>
+
+          <ul class="contact__list">
+            <li>
+              <span class="contact__label">Telegram</span>
+              <a href="https://t.me/MariaNazarova777">@MariaNazarova777</a>
+            </li>
+            <li>
+              <span class="contact__label">Телефон</span>
+              <a href="tel:+79207310101">+7 920 731-01-01</a>
+            </li>
+            <li>
+              <span class="contact__label">Где</span>
+              <span>Москва — очно и с выездом; онлайн — из любой точки</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="card form" method="post" action="https://formspree.io/f/REPLACE_ME">
+          <div class="form__field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться" />
+          </div>
+
+          <div class="form__field">
+            <label for="contact">Telegram или телефон</label>
+            <input id="contact" name="contact" type="text" autocomplete="tel" required placeholder="@username или +7…" />
+          </div>
+
+          <div class="form__field">
+            <label for="format">Формат</label>
+            <select id="format" name="format">
+              <option>Онлайн, 60 минут</option>
+              <option>Очно в Москве, 90 минут</option>
+              <option>Пакет из четырёх встреч</option>
+              <option>Пока не знаю</option>
+            </select>
+          </div>
+
+          <div class="form__field">
+            <label for="message">С чем пришли <span class="muted">(необязательно)</span></label>
+            <textarea id="message" name="message" rows="3" placeholder="Пара слов о запросе"></textarea>
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">Отправить заявку</button>
+          <p class="form__note">
+            Нажимая «Отправить», вы соглашаетесь с
+            <a href="/privacy">политикой конфиденциальности</a>.
+            <span class="placeholder-note">Форма-заглушка, подключить endpoint</span>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-block: clamp(40px, 6vw, 84px) clamp(48px, 7vw, 96px);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .hero__title {
+    margin-top: var(--s-4);
+  }
+
+  .hero__lead {
+    margin-top: var(--s-5);
+    max-width: 46ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin-top: var(--s-7);
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+  }
+
+  .hero__meta li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .hero__meta li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-sage);
+  }
+
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(70% 60% at 30% 20%, rgba(138, 163, 160, 0.55), transparent 70%),
+      radial-gradient(60% 50% at 80% 90%, rgba(82, 61, 78, 0.28), transparent 70%),
+      linear-gradient(160deg, #e7e2d6, #d6ddd8 55%, #cfc3b0);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .portrait__mark {
+    font-family: var(--f-serif);
+    font-size: clamp(96px, 16vw, 180px);
+    color: rgba(31, 45, 46, 0.16);
+    line-height: 1;
+  }
+
+  .portrait__note {
+    position: absolute;
+    bottom: var(--s-4);
+    left: var(--s-4);
+  }
+
+  .section__head {
+    max-width: 60ch;
+    margin-bottom: var(--s-7);
+  }
+
+  .section__head h2 {
+    margin-top: var(--s-3);
+  }
+
+  .section__lead {
+    margin-top: var(--s-4);
+  }
+
+  .section--tinted {
+    background: color-mix(in srgb, var(--c-sage-soft) 42%, transparent);
+    border-block: 1px solid var(--c-line);
+  }
+
+  /* Запросы */
+  .states {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--s-4);
+  }
+
+  .states .card h3 {
+    margin-bottom: var(--s-3);
+  }
+
+  .states .card p {
+    color: var(--c-ink-soft);
+    font-size: 0.98rem;
+  }
+
+  /* Подход */
+  .approach {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .approach__intro h2 {
+    margin: var(--s-3) 0 var(--s-4);
+  }
+
+  .approach__list {
+    display: grid;
+    gap: 0;
+  }
+
+  .approach__item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--s-4);
+    padding-block: var(--s-5);
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .approach__item:last-child {
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+
+  .approach__num {
+    font-family: var(--f-sans);
+    font-size: var(--fs-small);
+    color: var(--c-plum);
+    letter-spacing: 0.08em;
+    padding-top: 6px;
+  }
+
+  .approach__item h3 {
+    margin-bottom: var(--s-2);
+  }
+
+  .approach__item p {
+    color: var(--c-ink-soft);
+    max-width: 52ch;
+  }
+
+  .approach__disclaimer {
+    margin-top: var(--s-6);
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+    max-width: 70ch;
+    border-left: 2px solid var(--c-sand);
+    padding-left: var(--s-4);
+  }
+
+  /* Форматы */
+  .formats {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--s-4);
+    align-items: stretch;
+  }
+
+  .format {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+
+  .format--featured {
+    border-color: var(--c-plum);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .format__label {
+    font-size: var(--fs-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .format__meta {
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+  }
+
+  .format__price {
+    font-family: var(--f-serif);
+    font-size: 1.9rem;
+    margin-block: var(--s-2) var(--s-1);
+  }
+
+  .format__desc {
+    color: var(--c-ink-soft);
+    font-size: 0.96rem;
+    flex-grow: 1;
+  }
+
+  .format__link {
+    margin-top: var(--s-4);
+    font-size: 0.92rem;
+    color: var(--c-plum);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .format__link:hover {
+    text-decoration: underline;
+  }
+
+  .formats__note {
+    margin-top: var(--s-5);
+    font-size: var(--fs-small);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    align-items: baseline;
+  }
+
+  /* Процесс */
+  .steps {
+    display: grid;
+    gap: var(--s-6);
+    counter-reset: step;
+  }
+
+  .step {
+    border-top: 1px solid var(--c-line-strong);
+    padding-top: var(--s-4);
+  }
+
+  .step__num {
+    font-family: var(--f-serif);
+    font-size: 1.6rem;
+    color: var(--c-sage-ink);
+    display: block;
+    margin-bottom: var(--s-2);
+  }
+
+  .step h3 {
+    margin-bottom: var(--s-2);
+  }
+
+  .step p {
+    color: var(--c-ink-soft);
+    font-size: 0.96rem;
+  }
+
+  /* Обо мне */
+  .about {
+    display: grid;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .about__photo {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(200deg, #e5ded2, #cfd8d2 60%, #c9bda9);
+    display: grid;
+    place-items: end start;
+    padding: var(--s-4);
+  }
+
+  .about__text h2 {
+    margin: var(--s-3) 0 var(--s-4);
+  }
+
+  .about__text p + p {
+    margin-top: var(--s-3);
+  }
+
+  .certs {
+    margin-top: var(--s-6);
+  }
+
+  .certs__title {
+    margin-bottom: var(--s-3);
+  }
+
+  .certs__list {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .cert {
+    display: grid;
+    gap: 2px;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    padding: var(--s-3) var(--s-4);
+    background: var(--c-white);
+  }
+
+  .cert__name {
+    font-size: 0.95rem;
+  }
+
+  /* Отзывы */
+  .reviews {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--s-4);
+  }
+
+  .review p {
+    font-family: var(--f-serif);
+    font-size: 1.08rem;
+    line-height: 1.5;
+  }
+
+  .review__author {
+    margin-top: var(--s-4);
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+  }
+
+  .reviews__note {
+    margin-top: var(--s-4);
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .faq__item {
+    border-top: 1px solid var(--c-line-strong);
+    padding-block: var(--s-4);
+  }
+
+  .faq__item:last-child {
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+
+  .faq__item summary {
+    cursor: pointer;
+    font-family: var(--f-serif);
+    font-size: 1.1rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    align-items: baseline;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary::after {
+    content: '+';
+    font-family: var(--f-sans);
+    color: var(--c-plum);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .faq__item[open] summary::after {
+    content: '−';
+  }
+
+  .faq__item p {
+    margin-top: var(--s-3);
+    color: var(--c-ink-soft);
+    max-width: 62ch;
+  }
+
+  /* Контакты */
+  .section--contact {
+    background: color-mix(in srgb, var(--c-plum) 6%, var(--c-lime));
+    border-block: 1px solid var(--c-line);
+  }
+
+  .contact {
+    display: grid;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .contact__text h2 {
+    margin: var(--s-3) 0 var(--s-4);
+  }
+
+  .contact__list {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+
+  .contact__list li {
+    display: grid;
+    gap: 2px;
+  }
+
+  .contact__label {
+    font-size: var(--fs-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .form__field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .form__field label {
+    font-size: var(--fs-small);
+    color: var(--c-ink-soft);
+  }
+
+  .form__field input,
+  .form__field select,
+  .form__field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--c-lime);
+    font-size: 0.98rem;
+  }
+
+  .form__field input:focus,
+  .form__field select:focus,
+  .form__field textarea:focus {
+    background: var(--c-white);
+  }
+
+  .form__submit {
+    justify-self: start;
+    margin-top: var(--s-2);
+  }
+
+  .form__note {
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  @media (min-width: 860px) {
+    .hero__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .approach {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .about {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .faq {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .contact {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .about__photo {
+      position: sticky;
+      top: 100px;
+    }
+  }
+</style>
