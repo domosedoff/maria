@@ -19,7 +19,10 @@
 
 ## Production
 
-Нет. Планируемый адрес: `maria.complexmedia.ru` (Cloudflare Pages, custom domain).
+- **https://maria.complexmedia.ru/** — живой сайт на VPS за Traefik (контейнер `maria-site`,
+  nginx unprivileged, uid 101). TLS — Let's Encrypt через Traefik (`myresolver`).
+- Деплой: `/home/dsh/Сайт Мария/tools/deploy-vps.sh` (dsh, без root).
+- Зеркало: `https://maria-xtl4.netlify.app` (в РФ недоступно без VPN, оставлено как резерв).
 
 ## Следующие шаги
 

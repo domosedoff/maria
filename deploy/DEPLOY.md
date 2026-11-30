@@ -58,6 +58,16 @@ curl -k -H 'Host: maria.complexmedia.ru' https://127.0.0.1/ -o /dev/null -w '%{h
 
 Ожидаем `200`.
 
+## Обновление конфига nginx
+
+```bash
+cp "/home/dsh/Сайт Мария/deploy/nginx.conf" /opt/maria-site/nginx.conf
+chmod 644 /opt/maria-site/nginx.conf
+cd /opt/maria-site && docker compose restart
+```
+
+Контейнер работает от uid 101, поэтому конфиг обязан быть `644`.
+
 ## Дальнейшие деплои
 
 Из-под `dsh`, без root:
