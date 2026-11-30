@@ -7,7 +7,8 @@
 
 - **Astro 7** — статическая генерация, ноль JS по умолчанию, React-острова только при реальной необходимости.
 - **Decap CMS** (`/admin`) — контент в Markdown в этом же репозитории, вход через GitHub OAuth (Cloudflare Worker).
-- **Cloudflare Pages** — хостинг. Лимиты free-плана: 20 000 файлов на сайт, 25 MiB на файл, 500 сборок/мес.
+- **Cloudflare** — хостинг: Pages или Workers Static Assets (`wrangler.toml`, `[assets] directory = ./dist`).
+  Лимиты free-плана: 20 000 файлов на сайт, 25 MiB на файл, 500 сборок/мес.
 - **pnpm** — пакетный менеджер. Node 24.
 - Деплой-адрес на время разработки: `maria.complexmedia.ru`.
 

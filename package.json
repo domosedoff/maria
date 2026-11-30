@@ -14,5 +14,8 @@
     "@fontsource-variable/literata": "^5.3.0",
     "@fontsource-variable/onest": "^5.3.1",
     "astro": "^7.4.13"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }
