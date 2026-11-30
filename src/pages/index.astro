@@ -1,7 +1,24 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { formatDate, readingTime } from '../lib/blog';
+
+const certificates = (await getCollection('certificates')).sort(
+  (a, b) => a.data.order - b.data.order || (b.data.year ?? 0) - (a.data.year ?? 0),
+);
+
+const certGroups = new Map<string, typeof certificates>();
+for (const cert of certificates) {
+  const key = cert.data.category;
+  if (!certGroups.has(key)) certGroups.set(key, []);
+  certGroups.get(key)?.push(cert);
+}
+
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
 ---
 
 <Base
@@ -216,22 +233,69 @@ import Footer from '../components/Footer.astro';
 
           <div class="certs">
             <p class="eyebrow certs__title">Образование и сертификаты</p>
-            <ul class="certs__list">
-              <li class="cert is-placeholder">
-                <span class="cert__name">Диплом психолога</span>
-                <span class="placeholder-note">добавить скан</span>
-              </li>
-              <li class="cert is-placeholder">
-                <span class="cert__name">Телесно-ориентированная психотерапия</span>
-                <span class="placeholder-note">добавить скан</span>
-              </li>
-              <li class="cert is-placeholder">
-                <span class="cert__name">Психосоматика и работа с телом</span>
-                <span class="placeholder-note">добавить скан</span>
-              </li>
-            </ul>
+            {certGroups.size === 0 && (
+              <p class="muted">Сканы документов появятся здесь.</p>
+            )}
+            {[...certGroups.entries()].map(([category, items]) => (
+              <div class="cert-group">
+                <p class="cert-group__cat">{category}</p>
+                <ul class="certs__list">
+                  {items.map((cert) => (
+                    <li class="cert">
+                      <a
+                        class="cert__link"
+                        href={cert.data.image}
+                        data-lightbox
+                        data-title={cert.data.title}
+                      >
+                        <img
+                          src={cert.data.image}
+                          alt={`Скан: ${cert.data.title}`}
+                          loading="lazy"
+                          width="280"
+                          height="198"
+                        />
+                        <span class="cert__name">{cert.data.title}</span>
+                        <span class="cert__meta">
+                          {[cert.data.issuer, cert.data.year].filter(Boolean).join(' · ')}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Тексты -->
+    <section class="section" id="texts">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Тексты</p>
+          <h2>О чём я пишу</h2>
+          <p class="lead section__lead">
+            Разбираю то, с чем приходят чаще всего — без обещаний и без мистики.
+          </p>
+        </div>
+
+        <div class="grid home-posts">
+          {latestPosts.map((post) => (
+            <a class="card home-post" href={`/blog/${post.id}/`}>
+              <p class="home-post__meta">
+                {post.data.category} · {formatDate(post.data.date)} · {readingTime(post.body)} мин
+              </p>
+              <h3>{post.data.title}</h3>
+              <p class="home-post__desc">{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+
+        <p class="home-posts__more">
+          <a class="btn btn--ghost" href="/blog/">Все тексты</a>
+        </p>
       </div>
     </section>
 
@@ -360,6 +424,28 @@ import Footer from '../components/Footer.astro';
       </div>
     </section>
   </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Просмотр скана">
+    <form method="dialog" class="lightbox__bar">
+      <button class="lightbox__close" aria-label="Закрыть">×</button>
+    </form>
+    <img id="lightbox-img" alt="" />
+  </dialog>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    if (lightbox && lightboxImg) {
+      document.querySelectorAll('[data-lightbox]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          lightboxImg.src = link.getAttribute('href');
+          lightboxImg.alt = 'Скан: ' + (link.getAttribute('data-title') || '');
+          lightbox.showModal();
+        });
+      });
+    }
+  </script>
 
   <Footer />
 </Base>
@@ -657,17 +743,124 @@ import Footer from '../components/Footer.astro';
     gap: var(--s-3);
   }
 
-  .cert {
+  .cert-group + .cert-group {
+    margin-top: var(--s-5);
+  }
+
+  .cert-group__cat {
+    font-size: var(--fs-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: var(--s-3);
+  }
+
+  .certs__list {
     display: grid;
-    gap: 2px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--s-3);
+  }
+
+  .cert__link {
+    display: grid;
+    gap: 6px;
+    text-decoration: none;
     border: 1px solid var(--c-line);
     border-radius: var(--radius-sm);
-    padding: var(--s-3) var(--s-4);
+    padding: 8px;
     background: var(--c-white);
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .cert__link:hover {
+    border-color: var(--c-sand);
+    transform: translateY(-2px);
+  }
+
+  .cert__link img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
   }
 
   .cert__name {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+
+  .cert__meta {
+    font-size: 0.72rem;
+    color: var(--c-muted);
+  }
+
+  /* Тексты на главной */
+  .home-posts {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+
+  .home-post {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+    text-decoration: none;
+  }
+
+  .home-post:hover h3 {
+    color: var(--c-plum);
+  }
+
+  .home-post__meta {
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .home-post__desc {
+    color: var(--c-ink-soft);
     font-size: 0.95rem;
+  }
+
+  .home-posts__more {
+    margin-top: var(--s-5);
+  }
+
+  /* Лайтбокс для сканов */
+  .lightbox {
+    border: 0;
+    border-radius: var(--radius);
+    padding: 0;
+    max-width: min(92vw, 900px);
+    background: var(--c-white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .lightbox::backdrop {
+    background: rgba(31, 45, 46, 0.62);
+    backdrop-filter: blur(3px);
+  }
+
+  .lightbox img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .lightbox__bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px 10px;
+  }
+
+  .lightbox__close {
+    border: 0;
+    background: transparent;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--c-ink);
+    padding: 4px 10px;
   }
 
   /* Отзывы */
@@ -843,6 +1036,10 @@ import Footer from '../components/Footer.astro';
 
     .steps {
       grid-template-columns: repeat(4, 1fr);
+    }
+
+    .home-posts {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .about__photo {

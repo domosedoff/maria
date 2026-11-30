@@ -1,0 +1,63 @@
+backend:
+  name: github
+  repo: domosedoff/maria
+  branch: main
+  # OAuth-прокси на Cloudflare Worker — заменить на свой адрес после деплоя
+  base_url: https://decap-oauth.example.workers.dev
+  auth_endpoint: auth
+
+locale: ru
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: blog
+    label: Тексты
+    label_singular: Текст
+    folder: src/content/blog
+    create: true
+    slug: '{{fields.slug}}'
+    preview_path: 'blog/{{fields.slug}}'
+    sortable_fields: ['date', 'title']
+    fields:
+      - { name: title, label: Заголовок, widget: string }
+      - name: slug
+        label: Адрес (латиницей)
+        widget: string
+        hint: 'например: telo-i-trevoga — только латиница, цифры и дефисы'
+        pattern: ['^[a-z0-9-]+$', 'Только строчная латиница, цифры и дефис']
+      - { name: description, label: Описание для поиска, widget: text, hint: 'до 155 символов' }
+      - { name: date, label: Дата, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - name: category
+        label: Рубрика
+        widget: select
+        options: ['Тело', 'Смысл', 'Отношения']
+      - { name: cover, label: Обложка, widget: image, required: false }
+      - { name: coverAlt, label: Описание обложки для незрячих, widget: string, required: false }
+      - { name: tags, label: Теги, widget: list, required: false, default: [] }
+      - { name: draft, label: Черновик, widget: boolean, default: true }
+      - { name: body, label: Текст, widget: markdown }
+
+  - name: certificates
+    label: Дипломы и сертификаты
+    label_singular: Документ
+    folder: src/content/certificates
+    create: true
+    slug: '{{fields.slug}}'
+    sortable_fields: ['order', 'year', 'title']
+    fields:
+      - { name: title, label: Название, widget: string }
+      - name: slug
+        label: Адрес (латиницей)
+        widget: string
+        hint: 'например: diplom-2015'
+        pattern: ['^[a-z0-9-]+$', 'Только строчная латиница, цифры и дефис']
+      - name: category
+        label: Категория
+        widget: select
+        options: ['Образование', 'Телесная терапия', 'Психосоматика', 'Повышение квалификации']
+      - { name: issuer, label: Кто выдал, widget: string, required: false }
+      - { name: year, label: Год, widget: number, value_type: int, required: false }
+      - { name: image, label: Скан, widget: image }
+      - { name: order, label: Порядок вывода, widget: number, value_type: int, default: 10 }
+      - { name: body, label: Комментарий, widget: markdown, required: false }

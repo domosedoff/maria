@@ -1,0 +1,236 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { CATEGORY_SLUGS, formatDate, readingTime } from '../../lib/blog';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const related = (await getCollection(
+  'blog',
+  ({ data, id }) => !data.draft && data.category === post.data.category && id !== post.id,
+))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 2);
+
+const url = new URL(`/blog/${post.id}/`, Astro.site ?? 'https://maria.complexmedia.ru');
+const minutes = readingTime(post.body);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  inLanguage: 'ru-RU',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url.toString() },
+  author: {
+    '@type': 'Person',
+    name: 'Мария Назарова',
+    jobTitle: 'Психолог, телесно-ориентированный психотерапевт',
+    url: 'https://maria.complexmedia.ru/',
+  },
+  publisher: { '@type': 'Person', name: 'Мария Назарова' },
+};
+---
+
+<Base title={`${post.data.title} — Мария Назарова`} description={post.data.description}>
+  <Header />
+
+  <main>
+    <article class="article">
+      <div class="container article__inner">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog">Тексты</a>
+          <span aria-hidden="true">/</span>
+          <a href={`/blog/rubrika/${CATEGORY_SLUGS[post.data.category]}`}>{post.data.category}</a>
+        </nav>
+
+        <header class="article__head">
+          <p class="article__meta">
+            <span>{post.data.category}</span>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <span>{minutes} мин чтения</span>
+          </p>
+          <h1>{post.data.title}</h1>
+          <p class="lead article__lead">{post.data.description}</p>
+        </header>
+
+        {post.data.cover && (
+          <img
+            class="article__cover"
+            src={post.data.cover}
+            alt={post.data.coverAlt ?? ''}
+            width="1200"
+            height="675"
+            loading="eager"
+          />
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <aside class="cta-card">
+          <div>
+            <p class="eyebrow">Если это про вас</p>
+            <h2>Можно прийти и разобрать это вместе</h2>
+            <p class="muted">
+              Первая встреча — 20 минут, бесплатно. Без обязательств и без «приёма
+              пациента».
+            </p>
+          </div>
+          <a class="btn btn--primary" href="/#contact">Записаться</a>
+        </aside>
+      </div>
+    </article>
+
+    {related.length > 0 && (
+      <section class="section section--tight related">
+        <div class="container">
+          <p class="eyebrow">Читать дальше</p>
+          <div class="grid related__grid">
+            {related.map((item) => (
+              <a class="card related__item" href={`/blog/${item.id}/`}>
+                <p class="muted related__meta">{item.data.category}</p>
+                <h3>{item.data.title}</h3>
+                <p class="related__desc">{item.data.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+</Base>
+
+<style>
+  .article {
+    padding-block: clamp(32px, 5vw, 64px) clamp(40px, 6vw, 80px);
+  }
+
+  .article__inner {
+    max-width: 760px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+  }
+
+  .crumbs a {
+    text-decoration: none;
+    color: var(--c-ink-soft);
+  }
+
+  .crumbs a:hover {
+    color: var(--c-plum);
+    text-decoration: underline;
+  }
+
+  .article__head {
+    margin-top: var(--s-6);
+  }
+
+  .article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .article__head h1 {
+    margin-top: var(--s-3);
+    font-size: clamp(2rem, 4.6vw, 3.2rem);
+  }
+
+  .article__lead {
+    margin-top: var(--s-4);
+  }
+
+  .article__cover {
+    margin-top: var(--s-6);
+    border-radius: var(--radius);
+    border: 1px solid var(--c-line);
+  }
+
+  .cta-card {
+    margin-top: var(--s-8);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--c-sage-soft) 50%, var(--c-white));
+    border: 1px solid var(--c-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta-card h2 {
+    font-size: 1.4rem;
+    margin: var(--s-2) 0 var(--s-2);
+  }
+
+  .related {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .related__grid {
+    margin-top: var(--s-4);
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+
+  .related__item {
+    text-decoration: none;
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .related__item:hover h3 {
+    color: var(--c-plum);
+  }
+
+  .related__meta {
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .related__desc {
+    color: var(--c-ink-soft);
+    font-size: 0.94rem;
+  }
+
+  @media (min-width: 720px) {
+    .related__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

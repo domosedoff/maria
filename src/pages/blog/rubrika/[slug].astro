@@ -1,0 +1,223 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import {
+  CATEGORIES,
+  CATEGORY_DESCRIPTIONS,
+  CATEGORY_SLUGS,
+  formatDate,
+  readingTime,
+  slugToCategory,
+} from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { slug: CATEGORY_SLUGS[category] },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const description = CATEGORY_DESCRIPTIONS[category];
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.category === category)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<Base title={`${category} — тексты Марии Назаровой`} description={description}>
+  <Header />
+
+  <main>
+    <section class="section blog-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog">Тексты</a>
+        </nav>
+        <p class="eyebrow">Рубрика</p>
+        <h1>{category}</h1>
+        <p class="lead blog-head__lead">{description}</p>
+
+        <nav class="chips" aria-label="Рубрики">
+          <a class="chip" href="/blog">Все</a>
+          {CATEGORIES.map((item) => (
+            <a class:list={['chip', { 'chip--active': item === category }]} href={`/blog/rubrika/${CATEGORY_SLUGS[item]}`}>
+              {item}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        {posts.length === 0 && <p class="muted">В этой рубрике пока нет текстов.</p>}
+
+        <div class="grid posts">
+          {posts.map((post) => (
+            <article class="card post">
+              <a class="post__cover" href={`/blog/${post.id}/`} aria-hidden="true" tabindex="-1">
+                {post.data.cover ? (
+                  <img src={post.data.cover} alt="" loading="lazy" />
+                ) : (
+                  <span class="post__cover-letter">{post.data.category.slice(0, 1)}</span>
+                )}
+              </a>
+              <div class="post__body">
+                <p class="post__meta">
+                  <span>{post.data.category}</span>
+                  <span>{formatDate(post.data.date)}</span>
+                  <span>{readingTime(post.body)} мин</span>
+                </p>
+                <h2 class="post__title">
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                </h2>
+                <p class="post__desc">{post.data.description}</p>
+                <a class="post__link" href={`/blog/${post.id}/`}>Читать <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .blog-head {
+    padding-bottom: var(--s-4);
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 8px;
+    font-size: var(--fs-small);
+    color: var(--c-muted);
+    margin-bottom: var(--s-5);
+  }
+
+  .crumbs a {
+    text-decoration: none;
+    color: var(--c-ink-soft);
+  }
+
+  .blog-head h1 {
+    margin-top: var(--s-3);
+  }
+
+  .blog-head__lead {
+    margin-top: var(--s-4);
+    max-width: 62ch;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-6);
+  }
+
+  .chip {
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--c-line-strong);
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--c-ink-soft);
+  }
+
+  .chip:hover {
+    border-color: var(--c-plum);
+    color: var(--c-plum);
+  }
+
+  .chip--active {
+    background: var(--c-plum);
+    border-color: var(--c-plum);
+    color: #f7f2ec;
+  }
+
+  .posts {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+
+  .post {
+    display: grid;
+    gap: var(--s-4);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .post__cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background:
+      radial-gradient(70% 70% at 25% 20%, rgba(138, 163, 160, 0.5), transparent 70%),
+      linear-gradient(150deg, #e8e2d5, #d3dbd6 60%, #cbc0ad);
+  }
+
+  .post__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .post__cover-letter {
+    font-family: var(--f-serif);
+    font-size: 3.4rem;
+    color: rgba(31, 45, 46, 0.22);
+  }
+
+  .post__body {
+    padding: 0 clamp(18px, 3vw, 28px) clamp(20px, 3vw, 28px);
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+  }
+
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .post__title {
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .post__title a {
+    text-decoration: none;
+  }
+
+  .post__desc {
+    color: var(--c-ink-soft);
+    font-size: 0.96rem;
+  }
+
+  .post__link {
+    margin-top: var(--s-2);
+    font-size: 0.92rem;
+    color: var(--c-plum);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media (min-width: 720px) {
+    .posts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

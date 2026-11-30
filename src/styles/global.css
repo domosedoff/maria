@@ -222,3 +222,81 @@ select {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Текст статьи */
+.prose {
+  margin-top: var(--s-6);
+  font-size: 1.06rem;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  font-size: 1.55rem;
+  margin: 2em 0 0.6em;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  margin: 1.6em 0 0.5em;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.15em;
+  color: var(--c-ink-soft);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li {
+  margin-bottom: 0.45em;
+}
+
+.prose li::marker {
+  color: var(--c-sage-ink);
+}
+
+.prose strong {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--c-plum);
+}
+
+.prose blockquote {
+  margin: 1.6em 0;
+  padding-left: var(--s-5);
+  border-left: 2px solid var(--c-sand);
+  font-family: var(--f-serif);
+  font-size: 1.12rem;
+  color: var(--c-ink);
+}
+
+.prose img {
+  border-radius: var(--radius);
+  margin: 1.6em 0;
+}
+
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--c-line);
+  margin: 2em 0;
+}
