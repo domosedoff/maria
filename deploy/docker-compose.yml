@@ -1,0 +1,22 @@
+services:
+  site:
+    image: nginx:alpine
+    container_name: maria-site
+    restart: always
+    volumes:
+      - /var/www/maria:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - complexmedia_my_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=complexmedia_my_network"
+      - "traefik.http.routers.maria-site.rule=Host(`maria.complexmedia.ru`)"
+      - "traefik.http.routers.maria-site.entrypoints=websecure"
+      - "traefik.http.routers.maria-site.tls=true"
+      - "traefik.http.routers.maria-site.tls.certresolver=myresolver"
+      - "traefik.http.services.maria-site.loadbalancer.server.port=80"
+
+networks:
+  complexmedia_my_network:
+    external: true
