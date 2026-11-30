@@ -20,4 +20,5 @@
 - Поддомен для разработки: `maria.complexmedia.ru`, закрыт noindex до запуска.
 - Next.js отклонён в пользу Astro (решение владельца, 2026-11-30).
 - Глобальные правила в `~/.dsh/AGENTS.md` менять нельзя (просьба владельца).
-- Панель браузера в DSH Web выключена по умолчанию; публичный Telegram можно читать через t.me/s/<канал>.
+- Панель браузера в DSH Web включена через патч профиля `~/.dsh/profiles/web/cordis.patch.yml`.
+- Канал Марии: https://t.me/boss_psychosomatics_psychology, читается через t.me/s/ без Telegram.
