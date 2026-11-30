@@ -32,8 +32,10 @@ cp "/home/dsh/Сайт Мария/deploy/nginx.conf" /opt/maria-site/nginx.conf
 # nginx в контейнере работает от uid 101 — конфиг должен быть читаемым
 chmod 644 /opt/maria-site/nginx.conf /opt/maria-site/docker-compose.yml
 
-# 3. Первая выкладка статики
+# 3. Первая выкладка статики.
+# ВАЖНО: после rsync под root вернуть владельца, иначе dsh не сможет обновлять файлы
 rsync -a --delete --chmod=D755,F644 "/home/dsh/Сайт Мария/dist/" /var/www/maria/
+chown -R dsh:dsh /var/www/maria
 
 # 4. Запуск контейнера
 cd /opt/maria-site && docker compose up -d
